@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Summary</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="logo-row">
+    <div class="logo-dot"></div>
+    <div class="logo-dot"></div>
+    <div class="logo-dot"></div>
+  </div>
+  <h1>Web Summary</h1>
+  <p class="tagline">Hybrid AI Webpage Summarizer</p>
+</header>
+<div class="container">
+  <div class="page-strip">
+    <p id="pageTitle" class="page-title">Loading current tab...</p>
+  </div>
+  <div class="badge-row">
+    <span id="inferenceBadge" class="badge badge-offline">
+      <span class="badge-dot"></span>—
+    </span>
+    <span id="statusText" class="status">Idle</span>
+  </div>
+  <div class="actions">
+    <button id="btnQuick" class="btn">
+      <span class="btn-label">Quick Summary</span>
+      <span class="btn-arrow">On-device</span>
+    </button>
+    <button id="btnDeep" class="btn">
+      <span class="btn-label">Deep Summary</span>
+      <span class="btn-arrow">Cloud</span>
+    </button>
+    <button id="btnOffline" class="btn btn-secondary">
+      Test Offline Mode
+    </button>
+  </div>
+  <div class="output-wrap">
+    <textarea id="output" readonly placeholder="Summary will appear here..."></textarea>
+    <p class="empty-state hidden" id="emptyState">No summary yet. Click a button above.</p>
+  </div>
+  <footer>
+    <small>Firebase AI Logic • Hybrid Inference</small>
+    <span class="hybrid-badge">On-Device ↔ Cloud</span>
+  </footer>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>

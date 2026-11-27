@@ -1,0 +1,14 @@
+# Local secrets
+config.js
+*.env
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
