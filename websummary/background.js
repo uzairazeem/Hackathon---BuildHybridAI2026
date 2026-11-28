@@ -7,7 +7,7 @@
 // 3. NEVER paste your key in chat or upload it to GitHub
 // 4. Remove + reload extension on chrome://extensions/
 
-const geminiApiKey = "AQ.Ab8RN6Ji3TLieHpD8xvKXuMBREVa8t6v0xhAoDcKjt6RZdQoqQ";
+const geminiApiKey = "YOUR_API_KEY_HERE";
 
 async function callGemini(prompt, apiKey) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`;
