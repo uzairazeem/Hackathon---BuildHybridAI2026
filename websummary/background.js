@@ -36,6 +36,33 @@ async function callGemini(prompt, apiKey) {
   return reply;
 }
 
+async function callGemini(prompt, apiKey) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`;
+
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      contents: [
+        {
+          parts: [{ text: prompt }]
+        }
+      ]
+    })
+  });
+
+    if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.error?.message || "Failed to fetch from Gemini API");
+  }
+
+  const data = await response.json();
+  const reply = data.candidates?.[0]?.content?.parts?.[0]?.text;
+  return reply;
+}
+
 chrome.runtime.onMessage.addListener(async function (msg, sender, sendResponse) {
   if (msg.type !== 'SUMMARIZE') return true;
 
