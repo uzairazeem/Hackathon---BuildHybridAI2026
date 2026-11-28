@@ -5,7 +5,7 @@
 function extractArticleText() {
   const article = document.querySelector('article') || document.querySelector('main');
   if (article) {
-    return article.innerText.slice(0, 12000);
+    return article.innerText.slice(0, 50000);
   }
 
   const paras = Array.from(document.querySelectorAll('p'))

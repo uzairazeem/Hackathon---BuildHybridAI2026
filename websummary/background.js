@@ -7,7 +7,34 @@
 // 3. NEVER paste your key in chat or upload it to GitHub
 // 4. Remove + reload extension on chrome://extensions/
 
-const geminiApiKey = "YOUR_API_KEY_HERE";
+const geminiApiKey = "AQ.Ab8RN6Ji3TLieHpD8xvKXuMBREVa8t6v0xhAoDcKjt6RZdQoqQ";
+
+async function callGemini(prompt, apiKey) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`;
+
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      contents: [
+        {
+          parts: [{ text: prompt }]
+        }
+      ]
+    })
+  });
+
+    if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.error?.message || "Failed to fetch from Gemini API");
+  }
+
+  const data = await response.json();
+  const reply = data.candidates?.[0]?.content?.parts?.[0]?.text;
+  return reply;
+}
 
 chrome.runtime.onMessage.addListener(async function (msg, sender, sendResponse) {
   if (msg.type !== 'SUMMARIZE') return true;
@@ -83,12 +110,12 @@ function generateSimulatedCloudSummary(title, url, text) {
   const words = text.split(/\s+/).filter(function (w) { return w.length > 0; });
   const excerpt = words.slice(0, 150).join(' ');
 
-  return '☁️ 𝐂𝐥𝐨𝐮𝐝 𝐒𝐮𝐦𝐦𝐚𝐫𝐲 (𝐃𝐞𝐦𝐨 𝐌𝐨𝐝𝐞)\n\nPage: ' + title + '\nURL: ' + url + '\n\nComprehensive cloud summary:\n• Real Gemini API requires Google Cloud project with billing enabled.\n• This demonstrates the fallback architecture.\n• In production, this would return actual Gemini 1.5 Flash results.\n\nOverview: ' + excerpt.slice(0, 200) + '...\n\nKey takeaways:\n• Cloud fallback path is implemented and ready.\n• On-device path works offline for privacy.\n• Hybrid inference logic is fully functional.\n\nBottom line: Web Summary uses Firebase AI Logic Hybrid Inference — on-device for privacy, cloud for deeper analysis.';
+  return '☁️ 𝐂𝐥𝐨𝐮𝐝 𝐒𝐮𝐦𝐦𝐚𝐫𝐲 (𝐃𝐞𝐦𝐨 𝐌𝐨𝐝𝐞)\n\nPage: ' + title + '\nURL: ' + url + '\n\nComprehensive cloud summary:\n• Real Gemini API requires Google Cloud project with billing enabled.\n• This demonstrates the fallback architecture.\n• In production, this would return actual Gemini 3.8 Flash results.\n\nOverview: ' + excerpt.slice(0, 200) + '...\n\nKey takeaways:\n• Cloud fallback path is implemented and ready.\n• On-device path works offline for privacy.\n• Hybrid inference logic is fully functional.\n\nBottom line: Web Summary uses Firebase AI Logic Hybrid Inference — on-device for privacy, cloud for deeper analysis.';
 }
 
 async function callCloudGemini(mode, title, url, text) {
   var response = await fetch(
-    'https://generativelanguage.googleapis.com/v1/models/gemini-1.5-flash:generateContent?key=' + geminiApiKey,
+    'https://generativelanguage.googleapis.com/v1/models/gemini-3.8-flash:generateContent?key=' + geminiApiKey,
     {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

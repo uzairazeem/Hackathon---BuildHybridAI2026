@@ -49,7 +49,7 @@ function setBadge(source, reason) {
   } else if (source === 'cloud') {
     inferenceBadge.textContent = 'CLOUD';
     inferenceBadge.className = 'badge badge-cloud';
-    statusText.textContent = 'Running in cloud (Gemini 1.5 Flash)';
+    statusText.textContent = 'Running in cloud (Gemini 3.8 Flash)';
   } else {
     inferenceBadge.textContent = '—';
     inferenceBadge.className = 'badge badge-offline';
